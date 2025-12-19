@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#556B2F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Michael & Jess 的越南之旅</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #F4F1EA;
+            --primary-green: #556B2F;
+            --accent-blue: #5F9EA0;
+            --text-brown: #4A3B2A;
+            --card-white: #FFFDF9;
+            --shadow: 0 4px 10px rgba(74, 59, 42, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-paper);
+            color: var(--text-brown);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        header {
+            background: linear-gradient(180deg, var(--primary-green) 0%, #6B8E23 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        h1 {
+            font-family: 'Patrick Hand', cursive;
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        h2, h3 {
+            color: var(--primary-green);
+        }
+
+        .card {
+            background: var(--card-white);
+            margin: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(85, 107, 47, 0.1);
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: auto;
+            min-height: 180px;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            border: 4px solid white;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .transport-box {
+            background-color: #EDF4F5;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .transport-icon {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        .weather-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .weather-box strong {
+            font-size: 16px;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .weather-day {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .weather-day .date {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .weather-day .temp {
+            font-size: 24px;
+            margin: 5px 0;
+        }
+
+        .weather-day .desc {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        input { flex: 1; }
+
+        button {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:active { transform: scale(0.98); }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .total-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-green);
+            text-align: center;
+            margin: 20px 0;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed var(--primary-green);
+        }
+
+        .cash-balance {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .cash-balance .amount {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .cash-balance .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            z-index: 99;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .nav-item.active {
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .big-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            margin-top: 10px;
+            background: var(--accent-blue);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .payment-type {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌿 Michael & Jess 越南之旅</h1>
+</header>
+
+<div id="itinerary" class="page active">
+    <div style="padding: 15px; text-align: center; font-style: italic; color: #666;">
+        "帶著舊時光的記憶，漫步在雲端之上。"
+    </div>
+    <div id="itinerary-list"></div>
+</div>
+
+<div id="weather" class="page">
+    <div class="card">
+        <h3>🌤️ 河內天氣預報</h3>
+        <div id="hanoi-weather" class="loading">載入中</div>
+    </div>
+    <div class="card">
+        <h3>🏔️ 沙巴天氣預報</h3>
+        <div id="sapa-weather" class="loading">載入中</div>
+    </div>
+    <div class="card" style="font-size: 13px; color: #666;">
+        <p>💡 <strong>溫馨提示：</strong></p>
+        <ul style="margin: 5px 0; padding-left: 20px;">
+            <li>河內：12/25-12/28, 12/31-1/1 (約 15-22°C)</li>
+            <li>沙巴：12/29-12/30 (約 5-15°C，山區更冷)</li>
+            <li>天氣資料每次開啟應用程式時更新</li>
+        </ul>
+    </div>
+</div>
+
+<div id="expenses" class="page">
+    <div class="card">
+        <h3>💰 新增消費</h3>
+        <p style="font-size: 12px; color: #666;">輸入越南盾 (VND)，自動轉港幣 (HKD)</p>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: flex; align-items: center; margin-bottom: 10px;">
+                <input type="radio" name="paymentMethod" value="cash" checked style="width: auto; margin-right: 8px;">
+                <span>💵 現金支付（從 VND 現金扣除）</span>
+            </label>
+            <label style="display: flex; align-items: center;">
+                <input type="radio" name="paymentMethod" value="card" style="width: auto; margin-right: 8px;">
+                <span>💳 信用卡支付（不影響現金結餘）</span>
+            </label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" id="amount" placeholder="金額 (VND)">
+            <select id="category">
+                <option value="膳食">🍜 膳食</option>
+                <option value="交通">🚕 交通</option>
+                <option value="購物">🛍️ 購物</option>
+                <option value="門票">🎫 門票</option>
+                <option value="其他">✨ 其他</option>
+            </select>
+        </div>
+        <input type="text" id="note" placeholder="備註 (例如: 蛋咖啡)" style="width: 100%; margin-bottom: 10px;">
+        <button class="big-btn" onclick="addExpense()">記一筆</button>
+    </div>
+
+    <div class="card">
+        <h3>💵 越南盾現金結餘</h3>
+        <div class="cash-balance">
+            <div class="label">剩餘現金 (VND)</div>
+            <div class="amount" id="cash-balance-vnd">8,900,000</div>
+            <div class="label">約 HKD $<span id="cash-balance-hkd">2,759</span></div>
+        </div>
+        <div style="font-size: 13px; color: #666; text-align: center;">
+            💡 僅計算現金支付，信用卡消費不影響此結餘
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>📊 消費總覽 (HKD)</h3>
+        <div class="total-display">
+            總支出: $<span id="total-cost">0.00</span>
+        </div>
+        <div style="font-size: 14px; color: #666; margin-bottom: 10px;">
+            出發前預付: $13,312.88 (已包含)<br>
+            現金兌換: $3,000.00 (8,900,000 VND)
+        </div>
+        <div id="expense-list"></div>
+        <button onclick="clearExpenses()" style="background: #cc4444; margin-top: 20px; font-size: 12px;">重置所有數據</button>
+    </div>
+</div>
+
+<div id="info" class="page">
+    <div class="card">
+        <h3>🏥 Michael 健康備忘</h3>
+        <ul>
+            <li>💊 <b>準時服藥：</b> 已設好提醒，越南比香港慢 1 小時，請按香港生理時鐘。</li>
+            <li>🧥 <b>保暖：</b> 沙巴只有 5-10度，請穿洋蔥式穿搭。</li>
+            <li>🚶 <b>慢行：</b> 河內路面不平，請 Jess 挽手同行。</li>
+            <li>🚑 <b>緊急卡：</b> "Tôi bị bệnh Parkinson." (我有柏金遜症)</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>🚕 交通小貼士</h3>
+        <p><b>河內：</b> 善用 Grab App，點對點最安全。</p>
+        <p><b>沙巴：</b> 勿用 Grab，請酒店 (Concierge) 幫忙叫的士。</p>
+    </div>
+    <div class="card">
+        <h3>📱 安裝此應用程式</h3>
+        <p style="font-size: 14px; line-height: 1.6;">
+            <strong>iOS (iPhone/iPad):</strong><br>
+            1. 在 Safari 瀏覽器中打開此頁面<br>
+            2. 點擊底部分享按鈕 <span style="font-size: 18px;">⎋</span><br>
+            3. 選擇「加入主畫面」<br>
+            4. 點擊「新增」<br><br>
+            
+            <strong>Android:</strong><br>
+            1. 在 Chrome 瀏覽器中打開此頁面<br>
+            2. 點擊右上角選單 ⋮<br>
+            3. 選擇「安裝應用程式」或「加到主畫面」<br>
+            4. 點擊「安裝」<br><br>
+            
+            安裝後即可離線使用！
+        </p>
+    </div>
+</div>
+
+<nav class="nav-bar">
+    <div class="nav-item active" onclick="switchPage('itinerary')">
+        <span class="nav-icon">🗺️</span>行程
+    </div>
+    <div class="nav-item" onclick="switchPage('weather')">
+        <span class="nav-icon">🌤️</span>天氣
+    </div>
+    <div class="nav-item" onclick="switchPage('expenses')">
+        <span class="nav-icon">📒</span>記帳
+    </div>
+    <div class="nav-item" onclick="switchPage('info')">
+        <span class="nav-icon">ℹ️</span>資訊
+    </div>
+</nav>
+
+<script>
+    const exchangeRate = 0.00031;
+    const prepaidCost = 13312.88;
+    const cashExchangeHKD = 3000.00;
+    const initialCashVND = 8900000;
+
+    const itineraryData = [
+        {
+            day: "Day 1 (12/25)",
+            title: "抵達河內 & 聖誕夜",
+            img: "images/IMG_5847.jpeg",
+            desc: "入住 Hotel du Lac，感受老城區的聖誕氣氛。晚餐吃古法煎魚。",
+            transport: "✈️ 機場接送 (已訂) -> 酒店 (約 45分鐘)",
+            tips: "人多擠迫，建議在咖啡館二樓看熱鬧。",
+            location: "hanoi",
+            date: "2024-12-25"
+        },
+        {
+            day: "Day 2 (12/26)",
+            title: "鐵軌與歷史 City Walk",
+            img: "images/IMG_5969.jpeg",
+            desc: "上午龍編橋、壁畫街；下午火車街喝咖啡、Manzi 藝術空間。",
+            transport: "🚕 Grab 建議 (各點約 $15-20 HKD)",
+            tips: "火車經過時聲音大，注意安全。",
+            location: "hanoi",
+            date: "2024-12-26"
+        },
+        {
+            day: "Day 3 (12/27)",
+            title: "西湖慢活 & B-52",
+            img: "images/IMG_5848.jpeg",
+            desc: "尋找 B-52 殘骸湖，西湖邊吃 Pho Cuon，下午做高級 Spa。",
+            transport: "🚕 Grab 到西湖區 (約 20分鐘)",
+            tips: "西湖區很安靜，適合慢慢散步。",
+            location: "hanoi",
+            date: "2024-12-27"
+        },
+        {
+            day: "Day 4 (12/28)",
+            title: "夜火車前往沙巴",
+            img: "images/IMG_5964.jpeg",
+            desc: "上午最後採購，喝蛋咖啡。晚上 22:00 搭 Chapa Express。",
+            transport: "🚂 夜火車 (已付)",
+            tips: "火車搖晃，走動請小心。",
+            location: "hanoi",
+            date: "2024-12-28"
+        },
+        {
+            day: "Day 5 (12/29)",
+            title: "雲端美憬閣 & 藥浴",
+            img: "images/IMG_5965.jpeg",
+            desc: "入住 Hotel de la Coupole。下午包車去塔芬村泡紅瑤藥浴。",
+            transport: "🚕 包車往返塔芬村 (約 $80 HKD)",
+            tips: "泡澡起身要慢，防頭暈。",
+            location: "sapa",
+            date: "2024-12-29"
+        },
+        {
+            day: "Day 6 (12/30)",
+            title: "番西邦峰 Fansipan",
+            img: "images/IMG_5965.jpeg",
+            desc: "搭纜車登頂。酒店直通車站，無需多走路。",
+            transport: "🚠 纜車 + 單軌 (已付)",
+            tips: "山頂非常冷，戴帽戴手套。",
+            location: "sapa",
+            date: "2024-12-30"
+        },
+        {
+            day: "Day 7 (12/31)",
+            title: "跨年夜回河內",
+            img: "images/IMG_5966.jpeg",
+            desc: "中午巴士回河內。入住 Daewoo，去樂天中心吃 Pizza 4P's 倒數。",
+            transport: "🚌 豪華巴士 (已付)",
+            tips: "避開老城區，在樂天高空看煙花。",
+            location: "hanoi",
+            date: "2024-12-31"
+        },
+        {
+            day: "Day 8 (1/1)",
+            title: "元旦河內散步",
+            img: "images/IMG_5963.jpeg",
+            desc: "最美街道潘廷逢街散步，樂天超市最後掃貨。晚上飛機。",
+            transport: "✈️ 飛機 CX742 (19:30)",
+            tips: "提前 3 小時到機場。",
+            location: "hanoi",
+            date: "2025-01-01"
+        }
+    ];
+
+    const weatherCache = {};
+
+    async function fetchWeather(city, lat, lon) {
+        const cacheKey = `${city}_${new Date().toDateString()}`;
+        
+        if (weatherCache[cacheKey]) {
+            return weatherCache[cacheKey];
+        }
+
+        try {
+            const response = await fetch(
+                `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode&timezone=Asia/Bangkok`
+            );
+            const data = await response.json();
+            weatherCache[cacheKey] = data;
+            return data;
+        } catch (error) {
+            console.error('天氣載入失敗:', error);
+            return null;
+        }
+    }
+
+    function getWeatherEmoji(code) {
+        if (code === 0) return '☀️';
+        if (code <= 3) return '⛅';
+        if (code <= 48) return '🌫️';
+        if (code <= 67) return '🌧️';
+        if (code <= 77) return '🌨️';
+        if (code <= 82) return '🌧️';
+        if (code <= 86) return '🌨️';
+        return '⛈️';
+    }
+
+    function getWeatherDesc(code) {
+        if (code === 0) return '晴天';
+        if (code <= 3) return '多雲';
+        if (code <= 48) return '霧';
+        if (code <= 67) return '雨';
+        if (code <= 77) return '雪';
+        if (code <= 82) return '陣雨';
+        if (code <= 86) return '陣雪';
+        return '雷暴';
+    }
+
+    async function renderWeather() {
+        const hanoiData = await fetchWeather('hanoi', 21.0285, 105.8542);
+        const hanoiContainer = document.getElementById('hanoi-weather');
+        
+        if (hanoiData && hanoiData.daily) {
+            let html = '<div class="weather-grid">';
+            for (let i = 0; i < 8; i++) {
+                const date = new Date(hanoiData.daily.time[i]);
+                const dateStr = `${date.getMonth() + 1}/${date.getDate()}`;
+                const maxTemp = Math.round(hanoiData.daily.temperature_2m_max[i]);
+                const minTemp = Math.round(hanoiData.daily.temperature_2m_min[i]);
+                const weatherCode = hanoiData.daily.weathercode[i];
+                const precipitation = hanoiData.daily.precipitation_probability_max[i];
+                
+                html += `
+                    <div class="weather-day">
+                        <div class="date">${dateStr}</div>
+                        <div style="font-size: 30px; margin: 5px 0;">${getWeatherEmoji(weatherCode)}</div>
+                        <div class="temp">${maxTemp}° / ${minTemp}°</div>
+                        <div class="desc">${getWeatherDesc(weatherCode)}</div>
+                        <div class="desc">降雨 ${precipitation}%</div>
+                    </div>
+                `;
+            }
+            html += '</div>';
+            hanoiContainer.innerHTML = html;
+        } else {
+            hanoiContainer.innerHTML = '<p style="color: #999;">天氣資料載入失敗</p>';
+        }
+
+        const sapaData = await fetchWeather('sapa', 22.3364, 103.8438);
+        const sapaContainer = document.getElementById('sapa-weather');
+        
+        if (sapaData && sapaData.daily) {
+            let html = '<div class="weather-grid">';
+            for (let i = 0; i < 8; i++) {
+                const date = new Date(sapaData.daily.time[i]);
+                const dateStr = `${date.getMonth() + 1}/${date.getDate()}`;
+                const maxTemp = Math.round(sapaData.daily.temperature_2m_max[i]);
+                const minTemp = Math.round(sapaData.daily.temperature_2m_min[i]);
+                const weatherCode = sapaData.daily.weathercode[i];
+                const precipitation = sapaData.daily.precipitation_probability_max[i];
+                
+                html += `
+                    <div class="weather-day">
+                        <div class="date">${dateStr}</div>
+                        <div style="font-size: 30px; margin: 5px 0;">${getWeatherEmoji(weatherCode)}</div>
+                        <div class="temp">${maxTemp}° / ${minTemp}°</div>
+                        <div class="desc">${getWeatherDesc(weatherCode)}</div>
+                        <div class="desc">降雨 ${precipitation}%</div>
+                    </div>
+                `;
+            }
+            html += '</div>';
+            sapaContainer.innerHTML = html;
+        } else {
+            sapaContainer.innerHTML = '<p style="color: #999;">天氣資料載入失敗</p>';
+        }
+    }
+
+    async function renderItinerary() {
+        const container = document.getElementById('itinerary-list');
+        
+        const hanoiData = await fetchWeather('hanoi', 21.0285, 105.8542);
+        const sapaData = await fetchWeather('sapa', 22.3364, 103.8438);
+        
+        itineraryData.forEach(item => {
+            let weatherHtml = '';
+            
+            const itemDate = new Date(item.date);
+            const weatherData = item.location === 'hanoi' ? hanoiData : sapaData;
+            
+            if (weatherData && weatherData.daily) {
+                const dateIndex = weatherData.daily.time.findIndex(d => d === item.date);
+                if (dateIndex >= 0) {
+                    const maxTemp = Math.round(weatherData.daily.temperature_2m_max[dateIndex]);
+                    const minTemp = Math.round(weatherData.daily.temperature_2m_min[dateIndex]);
+                    const weatherCode = weatherData.daily.weathercode[dateIndex];
+                    const precipitation = weatherData.daily.precipitation_probability_max[dateIndex];
+                    
+                    weatherHtml = `
+                        <div class="weather-box">
+                            <strong>${getWeatherEmoji(weatherCode)} ${getWeatherDesc(weatherCode)}</strong><br>
+                            溫度: ${maxTemp}° / ${minTemp}° | 降雨機率: ${precipitation}%
+                        </div>
+                    `;
+                }
+            }
+            
+            container.innerHTML += `
+                <div class="card">
+                    <div class="photo-frame"><img src="${item.img}" alt="${item.title}" loading="lazy"></div>
+                    <span class="tag">${item.day}</span>
+                    <h3>${item.title}</h3>
+                    <p>${item.desc}</p>
+                    ${weatherHtml}
+                    <div class="transport-box">
+                        <span class="transport-icon">🚕</span>
+                        <div>${item.transport}</div>
+                    </div>
+                    <div style="margin-top:10px; font-size:13px; color:#556B2F;">💡 ${item.tips}</div>
+                </div>
+            `;
+        });
+    }
+
+    let expenses = JSON.parse(localStorage.getItem('vietnamExpenses')) || [];
+
+    function updateCashBalance() {
+        let cashSpent = 0;
+        expenses.forEach(ex => {
+            if (ex.paymentMethod === 'cash') {
+                cashSpent += ex.vnd;
+            }
+        });
+        
+        const remainingCash = initialCashVND - cashSpent;
+        const remainingHKD = remainingCash * exchangeRate;
+        
+        document.getElementById('cash-balance-vnd').innerText = remainingCash.toLocaleString();
+        document.getElementById('cash-balance-hkd').innerText = remainingHKD.toFixed(2);
+    }
+
+    function renderExpenses() {
+        const list = document.getElementById('expense-list');
+        list.innerHTML = '';
+        
+        let total = prepaidCost + cashExchangeHKD;
+        
+        list.innerHTML += `
+            <div class="expense-item" style="color:#888;">
+                <span>✈️🏨 出發前預訂總額</span>
+                <span>$${prepaidCost.toFixed(2)}</span>
+            </div>
+        `;
+        
+        list.innerHTML += `
+            <div class="expense-item" style="color:#888;">
+                <span>💵 現金兌換 (8,900,000 VND)</span>
+                <span>$${cashExchangeHKD.toFixed(2)}</span>
+            </div>
+        `;
+
+        expenses.forEach((ex, index) => {
+            total += ex.hkd;
+            const paymentBadge = ex.paymentMethod === 'cash' ? '<span class="payment-type">現金</span>' : '<span class="payment-type" style="background:#4CAF50;">信用卡</span>';
+            
+            list.innerHTML += `
+                <div class="expense-item">
+                    <span>
+                        <span class="tag">${ex.category}</span> ${ex.note} ${paymentBadge}
+                        <br><small style="color:#999;">${ex.vnd.toLocaleString()} VND</small>
+                    </span>
+                    <span>
+                        $${ex.hkd.toFixed(1)}
+                        <br><small onclick="deleteExpense(${index})" style="color:red; cursor:pointer;">[刪除]</small>
+                    </span>
+                </div>
+            `;
+        });
+
+        document.getElementById('total-cost').innerText = total.toFixed(2);
+        updateCashBalance();
+    }
+
+    function addExpense() {
+        const amountVND = parseFloat(document.getElementById('amount').value);
+        const category = document.getElementById('category').value;
+        const note = document.getElementById('note').value || category;
+        const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+        if (!amountVND) return alert("請輸入金額");
+
+        const hkd = amountVND * exchangeRate;
+
+        expenses.push({ 
+            vnd: amountVND, 
+            hkd: hkd, 
+            category: category, 
+            note: note, 
+            paymentMethod: paymentMethod,
+            date: new Date() 
+        });
+        localStorage.setItem('vietnamExpenses', JSON.stringify(expenses));
+        
+        document.getElementById('amount').value = '';
+        document.getElementById('note').value = '';
+        renderExpenses();
+    }
+
+    function deleteExpense(index) {
+        if(confirm("確定刪除這筆紀錄？")) {
+            expenses.splice(index, 1);
+            localStorage.setItem('vietnamExpenses', JSON.stringify(expenses));
+            renderExpenses();
+        }
+    }
+
+    function clearExpenses() {
+        if(confirm("這會清空所有手機上的記帳紀錄，確定嗎？")) {
+            expenses = [];
+            localStorage.removeItem('vietnamExpenses');
+            renderExpenses();
+        }
+    }
+
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker 已註冊'))
+                .catch(err => console.log('Service Worker 註冊失敗:', err));
+        });
+    }
+
+    renderItinerary();
+    renderExpenses();
+    renderWeather();
+
+</script>
+
+</body>
+</html>
